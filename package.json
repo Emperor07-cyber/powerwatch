@@ -1,0 +1,22 @@
+{
+  "name": "powerwatch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PowerWatch — electricity outage intelligence, reliability reports and outage patterns.",
+  "scripts": {
+    "dev:server": "bun --watch server/index.ts",
+    "dev:web": "cd web && bun run dev",
+    "build": "cd web && bun run build",
+    "start": "bun server/index.ts",
+    "db:export": "bun scripts/export-db.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.1.14",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0"
+  }
+}
