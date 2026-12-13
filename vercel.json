@@ -3,5 +3,8 @@
   "bunVersion": "1.x",
   "installCommand": "bun install && cd web && bun install",
   "buildCommand": "cd web && VITE_API_BASE=/api/powerwatch bun run build",
-  "outputDirectory": "web/dist"
+  "outputDirectory": "web/dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" }
+  ]
 }
