@@ -185,7 +185,7 @@ export function OutageHeatmap({ matrix }: { matrix: number[][] }) {
                   style={{
                     background:
                       count === 0
-                        ? "rgba(255,255,255,0.035)"
+                        ? "var(--heatmap-empty)"
                         : `color-mix(in srgb, var(--amber) ${Math.round(18 + t * 82)}%, transparent)`,
                   }}
                 />

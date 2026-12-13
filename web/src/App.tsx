@@ -20,6 +20,21 @@ const TABS: { id: Tab; label: string; hint: string }[] = [
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("live");
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    if (typeof window === "undefined") return "dark";
+    const stored = window.localStorage.getItem("powerwatch-theme");
+    if (stored === "light" || stored === "dark") return stored;
+    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      window.localStorage.setItem("powerwatch-theme", theme);
+    } catch {
+      /* ignore */
+    }
+  }, [theme]);
   const [days, setDays] = useState(90);
   const [patternDays, setPatternDays] = useState(365);
   const [community, setCommunity] = useState("all");
@@ -251,6 +266,24 @@ export default function App() {
           </nav>
 
           <div className="topbar__right">
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            >
+              {theme === "dark" ? (
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path d="M12 3v2M12 19v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+                  <circle cx="12" cy="12" r="4" fill="currentColor" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" fill="currentColor" />
+                </svg>
+              )}
+            </button>
             <span className={`conn ${connected ? "is-live" : ""}`} title={connected ? "Live connection active" : "Reconnecting"}>
               <span className="conn__dot" />
               <span className="conn__label">{connected ? "Live" : "Offline"}</span>
