@@ -7,7 +7,11 @@ const BASE = "/api/powerwatch";
 
 if (!remoteDatabase) {
   throw new Error(
-    "PowerWatch needs a libSQL database on Vercel: set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN.",
+    "PowerWatch needs a libSQL database on Vercel. Set one of: " +
+      "TURSO_DATABASE_URL + TURSO_AUTH_TOKEN, " +
+      "LAYERBASE_DATABASE_URL + LAYERBASE_AUTH_TOKEN, " +
+      "LIBSQL_URL + LIBSQL_AUTH_TOKEN, or " +
+      "POWERWATCH_DATABASE_URL + POWERWATCH_AUTH_TOKEN.",
   );
 }
 

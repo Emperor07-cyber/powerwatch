@@ -80,14 +80,26 @@ function httpClient(url: string, authToken: string): SqlClient {
 }
 
 // A local file needs no configuration; a deployed instance needs a database it can
-// reach over HTTP (TURSO_DATABASE_URL + TURSO_AUTH_TOKEN in the Vercel project).
-const REMOTE_URL = process.env.TURSO_DATABASE_URL ?? process.env.POWERWATCH_DATABASE_URL;
+// reach over HTTP. Any libSQL provider works (Turso, Layerbase Cloud, or a
+// self-hosted sqld) — the env vars are checked in this order so an existing
+// Turso setup keeps working.
+const REMOTE_URL =
+  process.env.TURSO_DATABASE_URL ??
+  process.env.LAYERBASE_DATABASE_URL ??
+  process.env.LIBSQL_URL ??
+  process.env.POWERWATCH_DATABASE_URL;
+const REMOTE_TOKEN =
+  process.env.TURSO_AUTH_TOKEN ??
+  process.env.LAYERBASE_AUTH_TOKEN ??
+  process.env.LIBSQL_AUTH_TOKEN ??
+  process.env.POWERWATCH_AUTH_TOKEN ??
+  "";
 const DATA_DIR = process.env.POWERWATCH_DATA ?? "data";
 
 export const remoteDatabase = Boolean(REMOTE_URL);
 
 export const db: SqlClient = (() => {
-  if (REMOTE_URL) return httpClient(REMOTE_URL, process.env.TURSO_AUTH_TOKEN ?? "");
+  if (REMOTE_URL) return httpClient(REMOTE_URL, REMOTE_TOKEN);
   mkdirSync(DATA_DIR, { recursive: true });
   return fileClient(`${DATA_DIR}/powerwatch.db`);
 })();

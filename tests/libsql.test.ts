@@ -12,7 +12,11 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
  * at a development database is safe.
  */
 
-const ENDPOINT = process.env.TURSO_DATABASE_URL ?? process.env.POWERWATCH_DATABASE_URL;
+const ENDPOINT =
+  process.env.TURSO_DATABASE_URL ??
+  process.env.LAYERBASE_DATABASE_URL ??
+  process.env.LIBSQL_URL ??
+  process.env.POWERWATCH_DATABASE_URL;
 const suite = ENDPOINT ? describe : describe.skip;
 
 const COMMUNITY = "itest-libsql";

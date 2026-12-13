@@ -68,6 +68,8 @@ beforeAll(async () => {
       // This suite is about the local file database; never let a configured
       // libSQL endpoint send its throwaway data somewhere real.
       TURSO_DATABASE_URL: "",
+      LAYERBASE_DATABASE_URL: "",
+      LIBSQL_URL: "",
       POWERWATCH_DATABASE_URL: "",
     },
     stdout: "ignore",
