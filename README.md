@@ -39,14 +39,16 @@ Writes `data/powerwatch-export.db` (SQLite, WAL mode) and `data/powerwatch.sql`.
 
 1. Create a libSQL database. Any provider works:
    - Turso: `turso db import data/powerwatch-export.db`
-   - Layerbase Cloud: create a libSQL database, then import `data/powerwatch.sql`
+   - Layerbase Cloud: create a libSQL database, then run `LAYERBASE_DATABASE_URL=... LAYERBASE_AUTH_TOKEN=... bun run db:import`
    - Self-hosted sqld: load `data/powerwatch.sql` into it
-2. Set these environment variables in the Vercel project (Production and Preview):
-   - `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN`, or
-   - `LAYERBASE_DATABASE_URL` + `LAYERBASE_AUTH_TOKEN`, or
-   - `LIBSQL_URL` + `LIBSQL_AUTH_TOKEN`, or
+2. Set one of these pairs in the Vercel project (Production and Preview):
+   - `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN`
+   - `LAYERBASE_DATABASE_URL` + `LAYERBASE_AUTH_TOKEN`
+   - `LIBSQL_URL` + `LIBSQL_AUTH_TOKEN`
    - `POWERWATCH_DATABASE_URL` + `POWERWATCH_AUTH_TOKEN`
 3. Deploy: `vercel` (or push to GitHub and import the repo in Vercel).
+
+`vercel.json` rewrites all `/api/*` requests to the single `/api/index` function, which keeps multi-segment paths such as `/api/outages/123/confirm` working.
 
 The API throws on startup if no remote database URL is set, because Vercel's filesystem is read-only.
 

@@ -9,6 +9,7 @@
     "build": "cd web && bun run build",
     "start": "bun server/index.ts",
     "db:export": "bun scripts/export-db.ts",
+    "db:import": "bun scripts/import-db.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },
